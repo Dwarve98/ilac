@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ufak Bir Kontrol</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left, #f7d9df, transparent 28%),
+        radial-gradient(circle at bottom right, #d8e8e4, transparent 30%),
+        #f8f4ef;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #3b322f;
+      overflow: hidden;
+    }
+
+    .card {
+      width: min(90vw, 430px);
+      min-height: 420px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #ead7cf;
+      border-radius: 26px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(70, 49, 43, 0.16);
+      position: relative;
+    }
+
+    .icon {
+      font-size: 54px;
+      margin-bottom: 12px;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    .small-text {
+      font-size: 17px;
+      color: #7f6259;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin: 18px 0 8px;
+      color: #3b322f;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: #8b746d;
+      margin-bottom: 26px;
+    }
+
+    .playground {
+      width: 100%;
+      height: 150px;
+      position: relative;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      min-width: 112px;
+      font-size: 18px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.22s ease;
+      box-shadow: 0 9px 18px rgba(0, 0, 0, 0.12);
+      position: absolute;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .yes {
+      background: #3b322f;
+      color: #fff8f4;
+      left: 58px;
+      top: 45px;
+    }
+
+    .yes:hover {
+      transform: scale(1.06);
+      background: #221d1b;
+    }
+
+    .no {
+      background: #e7c8c2;
+      color: #4d3a35;
+      left: 220px;
+      top: 45px;
+    }
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      font-size: 20px;
+      color: #5d4741;
+      line-height: 1.5;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .final-layout .playground {
+      height: 190px;
+    }
+
+    .final-layout .yes {
+      left: 50%;
+      top: 42px;
+      transform: translateX(-50%);
+      white-space: normal;
+      width: min(92%, 330px);
+      line-height: 1.35;
+      padding: 14px 20px;
+    }
+
+    .final-layout .yes:hover {
+      transform: translateX(-50%) scale(1.03);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(3deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+
+    <!-- 1. SAYFA -->
+    <div class="page active" id="page1">
+      <div class="icon">🤨</div>
+      <div class="small-text">acabaaa?</div>
+
+      <h1>Yemeğini yedin mi?</h1>
+      <div class="subtitle">umarım yemişsindir</div>
+
+      <div class="playground" id="playground1">
+        <button class="yes" id="yesFood">Evet</button>
+        <button class="no" id="noFood">Hayır</button>
+      </div>
+    </div>
+
+    <!-- 2. SAYFA -->
+    <div class="page" id="page2">
+      <div class="icon">🧐</div>
+      <div class="small-text">bunu da soracaktım...</div>
+
+      <h1>İlaçlarını aldın mı?</h1>
+      <div class="subtitle">umarım almışsındır</div>
+
+      <div class="playground" id="playground2">
+        <button class="yes" id="yesMedicine">Evet</button>
+        <button class="no" id="noMedicine">Hayır</button>
+      </div>
+
+      <div class="message" id="finalMessage">
+        Tamamdır. Kontrol tamam.
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const card = document.getElementById("card");
+
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+
+    const yesFood = document.getElementById("yesFood");
+    const noFood = document.getElementById("noFood");
+    const playground1 = document.getElementById("playground1");
+
+    const yesMedicine = document.getElementById("yesMedicine");
+    const noMedicine = document.getElementById("noMedicine");
+    const playground2 = document.getElementById("playground2");
+
+    const finalMessage = document.getElementById("finalMessage");
+
+    function moveButton(button, playground) {
+      const areaWidth = playground.clientWidth;
+      const areaHeight = playground.clientHeight;
+
+      const buttonWidth = button.offsetWidth;
+      const buttonHeight = button.offsetHeight;
+
+      const maxX = areaWidth - buttonWidth;
+      const maxY = areaHeight - buttonHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      button.style.left = randomX + "px";
+      button.style.top = randomY + "px";
+    }
+
+    function makeButtonEscape(button, playground) {
+      button.addEventListener("mouseenter", function () {
+        moveButton(button, playground);
+      });
+
+      button.addEventListener("mouseover", function () {
+        moveButton(button, playground);
+      });
+
+      button.addEventListener("focus", function () {
+        moveButton(button, playground);
+      });
+
+      button.addEventListener("touchstart", function (event) {
+        event.preventDefault();
+        moveButton(button, playground);
+      });
+
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        moveButton(button, playground);
+      });
+    }
+
+    makeButtonEscape(noFood, playground1);
+    makeButtonEscape(noMedicine, playground2);
+
+    yesFood.addEventListener("click", function () {
+      page1.classList.remove("active");
+      page2.classList.add("active");
+    });
+
+    yesMedicine.addEventListener("click", function () {
+      finalMessage.style.display = "block";
+      yesMedicine.textContent = "Güzell, kendine dikkat ediyorsan mesele yok.";
+      noMedicine.style.display = "none";
+      card.classList.add("final-layout");
+    });
+  </script>
+
+</body>
+</html>
